@@ -20,6 +20,9 @@ manifest:
   defaults:
     remote: urob
     revision: v0.3
+  remotes:
+  - name: refil
+    url-base: https://github.com/refil
 
   remotes:
     - name: urob
