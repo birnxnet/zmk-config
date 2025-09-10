@@ -20,17 +20,14 @@ manifest:
   defaults:
     remote: urob
     revision: v0.3
-  remotes:
-  - name: refil
-    url-base: https://github.com/refil
 
   remotes:
+    - name: refil
+      url-base: https://github.com/refil
     - name: urob
       url-base: https://github.com/urob
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
-    - name: refil
-      url-base: https://github.com/refil
 
   projects:
     - name: zmk
