@@ -3,7 +3,7 @@
 #define ZMK_BASE_LAYER(name, LT, RT, LM, RM, LB, RB, LH, RH)                                      \
     ZMK_LAYER(                                                                                    \
         name,                                                                                     \
-        &tog GAME &kp N1    &kp N2   &kp N3   &kp N4    &kp N5 &none                                            &none     &kp N6 &kp N7 &kp N8   &kp N9   &kp N0   &kp MINUS \
+        &tog GAME &kp N1    &kp N2   &kp N3   &kp N4    &kp N5 &none                                            &bt BT_CLR     &kp N6 &kp N7 &kp N8   &kp N9   &kp N0   &kp MINUS \
         &none     LT                                           &none                                            &kp PSCRN RT                                       &kp BSLH \
         &kp ESC   LM                                           &none    &kp LCTRL &kp LALT &kp LGUI  &kp RCTRL  &kp INS   RM                                       &kp SQT \
         &kp LSHFT LB                                           &kp HOME                                         &kp PG_UP RB                                       &kp RSHFT \

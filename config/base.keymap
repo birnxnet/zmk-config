@@ -10,10 +10,17 @@
   #include <dt-bindings/zmk/bt.h>
   #include <dt-bindings/zmk/outputs.h>
   #define _BT_SEL_KEYS_                                                        \
-      &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_CLR
+      &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4
 #else
   #define _BT_SEL_KEYS_ &trans &trans &trans &trans &trans
 #endif
+
+// #ifdef
+//   #define _BT_DISC_KEYS_                                                        \
+//      &bt BT_DISC 0 &bt BT_DISC 1 &bt BT_DISC 2 &bt BT_DISC 3 &bt BT_DISC 4
+// #else
+//   #define _BT_DISC_KEYS_ &trans &trans &trans &trans &trans
+// #endif
 
 #define DEF 0
 #define NAV 1
@@ -162,6 +169,7 @@ SIMPLE_MORPH(dot_inner_morph, CTL, &kp COLON, &kp GREATER_THAN)
 // Tap: qmark | Shift + tap: excl.
 SIMPLE_MORPH(qexcl, SFT, &kp QMARK, &kp EXCL)
 SIMPLE_MORPH(prtilde, SFT, &kp PRCNT, &kp TILDE)
+SIMPLE_MORPH(andcar, SFT, &kp CARET, &kp AMPS)
 
 // Tap: left/right parenthesis | Shft + tap: less-than/greater-than.
 SIMPLE_MORPH(lpar_lt, SFT, &kp LPAR, &kp LT)
@@ -253,7 +261,7 @@ ZMK_BASE_LAYER(Num,
 
 ZMK_BASE_LAYER(Sym,
 //╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮ ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
-    ___           ___           ___           ___           ___         ,   &kp CARET     &kp LPAR      &kp PLUS      &kp RPAR      &kp DLLR    ,
+    ___           ___           ___           ___           ___         ,   &andcar       &kp LPAR      &kp PLUS      &kp RPAR      &kp DLLR    ,
 //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
     ___           ___           ___           ___           ___         ,   &kp PIPE      &kp LBRC      &kp EQUAL     &kp RBRC      &kp POUND   ,
 //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
@@ -265,7 +273,7 @@ ZMK_BASE_LAYER(Sym,
 
 ZMK_BASE_LAYER(Sys,
 //╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮ ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
-                               _BT_SEL_KEYS_                            ,   ___           ___           ___           ___           ___         ,
+                               _BT_SEL_KEYS_                            ,   ___           ___           &bt BT_CLR    ___           ___         ,
 //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
     ___           ___           ___           ___           &bootloader ,   &bootloader   ___           ___           ___           ___         ,
 //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
@@ -295,7 +303,7 @@ ZMK_BASE_LAYER(Game,
 //├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
     &kp Z         &kp X         &kp C         &lt NUM V     &kp B       ,   &kp N         &kp M         &comma_morph  &dot_morph    &qexcl      ,
 //╰─────────────┼─────────────┴─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┴───────────────────────────╯
-                                              &kp SPACE     &lt SYM TAB ,   &lt FN RET   &lt_spc NAV 0 
+                                              &kp SPACE     &lt SYM TAB ,   &lt FN RET   &lt_spc NAV 0
 //                                          ╰─────────────┴─────────────╯ ╰─────────────┴─────────────╯
 )
 
