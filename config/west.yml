@@ -19,9 +19,11 @@
 manifest:
   defaults:
     remote: urob
-    revision: v0.3 # Pin everything to v0.3
+    revision: v0.3
 
   remotes:
+    - name: refil
+      url-base: https://github.com/refil
     - name: urob
       url-base: https://github.com/urob
     - name: zmkfirmware
@@ -29,7 +31,8 @@ manifest:
 
   projects:
     - name: zmk
-      remote: zmkfirmware
+      remote: refil
+      revision: adv360-z3.5-2
       import: app/west.yml
 
     # ZMK modules
@@ -46,8 +49,6 @@ manifest:
     - name: zmk-unicode
       path: modules/zmk/unicode
 
-    # Only source necessary Zephyr modules. Remove this entire section to restore
-    # the default (needed for less common hardware).
     - name: zephyr
       remote: zmkfirmware
       revision: v3.5.0+zmk-fixes

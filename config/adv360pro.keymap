@@ -1,0 +1,13 @@
+#define CONFIG_WIRELESS
+
+#define ZMK_BASE_LAYER(name, LT, RT, LM, RM, LB, RB, LH, RH)                                      \
+    ZMK_LAYER(                                                                                    \
+        name,                                                                                     \
+        &tog GAME &kp N1    &kp N2   &kp N3   &kp N4    &kp N5 &none                                            &bt BT_CLR     &kp N6 &kp N7 &kp N8   &kp N9   &kp N0   &kp MINUS \
+        &none     LT                                           &none                                            &kp PSCRN RT                                       &kp BSLH \
+        &kp ESC   LM                                           &none    &kp LCTRL &kp LALT &kp LGUI  &kp RCTRL  &kp INS   RM                                       &kp SQT \
+        &kp LSHFT LB                                           &kp HOME                                         &kp PG_UP RB                                       &kp RSHFT \
+        &none     &kp GRAVE &kp CAPS &kp LEFT &kp RIGHT LH                        &kp END  &kp PG_DN RH                          &kp UP &kp DOWN &kp LBKT &kp RBKT &none)
+
+#include "adv360.h"
+#include "base.keymap"
